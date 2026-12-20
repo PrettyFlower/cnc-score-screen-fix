@@ -59,6 +59,12 @@ Or use **Verify integrity of game files** in Steam, which also restores the orig
 In any hex editor, open `ClientG.exe` and change the byte at file offset `0x23F0F6` from `02`
 to `00` (the bytes at `0x23F0F5` go from `6A 02` to `6A 00`).
 
+**Make sure the hex editor is in overwrite mode, not insert mode.** Many hex editors insert by
+default, like a text editor: typing `00` then adds a byte instead of replacing one, which shifts
+the rest of the program and the game won't start. (In HxD, the status bar shows OVR or INS, and
+the Insert key switches between them.) After saving, the file must still be exactly 34,797,928
+bytes. Keep a copy of the original first, so you can put it back if anything goes wrong.
+
 | | SHA-256 of `ClientG.exe` |
 |---|---|
 | Original | `D405ED389548BE51C67740BB6309DE10A5F02BDFC86324A10C9AD3B663C08897` |
