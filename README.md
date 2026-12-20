@@ -21,7 +21,7 @@ This is a one-byte fix for that. It works for both Tiberian Dawn and Red Alert.
 </table>
 
 In Red Alert, the last number on the screen (Soviet buildings lost) already showed before the
-fix. The rest stayed blank. Full screenshots are [further down](#full-screenshots).
+fix. The rest stayed blank.
 
 ## What's wrong
 
@@ -113,17 +113,3 @@ while the bar is still filling.
   patch first.
 - A Steam update or "verify integrity of game files" puts the original exe back. Run the script
   again afterwards.
-
-## Full screenshots
-
-Tiberian Dawn, before and after:
-
-![Tiberian Dawn score screen before the fix](cnc_borked.png)
-
-![Tiberian Dawn score screen after the fix](cnc_fixed.png)
-
-Red Alert, before and after:
-
-![Red Alert score screen before the fix](ra_borked.png)
-
-![Red Alert score screen after the fix](ra_fixed.png)
