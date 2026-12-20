@@ -4,7 +4,30 @@ In the original Command & Conquer, the end-of-mission score screen shows a numbe
 bar: how many units and buildings each side lost. In the Remastered Collection those numbers
 never appear. Only the bars are drawn.
 
-This is a one-byte fix for that.
+This is a one-byte fix for that. It works for both Tiberian Dawn and Red Alert.
+
+### Tiberian Dawn
+
+Before:
+
+![Tiberian Dawn score screen before the fix: no numbers next to the bars](cnc_borked.png)
+
+After:
+
+![Tiberian Dawn score screen after the fix: casualties 0 and 14, buildings lost 0 and 3](cnc_fixed.png)
+
+### Red Alert
+
+Before:
+
+![Red Alert score screen before the fix: only the Soviet buildings-lost number shows](ra_borked.png)
+
+After:
+
+![Red Alert score screen after the fix: casualties 1 and 13, buildings lost 0 and 5](ra_fixed.png)
+
+(In Red Alert, the last number on the screen, Soviet buildings lost, already showed before the
+fix. The rest stayed blank.)
 
 ## What's wrong
 
@@ -61,9 +84,14 @@ to `00` (the bytes at `0x23F0F5` go from `6A 02` to `6A 00`).
 
 **Make sure the hex editor is in overwrite mode, not insert mode.** Many hex editors insert by
 default, like a text editor: typing `00` then adds a byte instead of replacing one, which shifts
-the rest of the program and the game won't start. (In HxD, the status bar shows OVR or INS, and
-the Insert key switches between them.) After saving, the file must still be exactly 34,797,928
-bytes. Keep a copy of the original first, so you can put it back if anything goes wrong.
+the rest of the program and the game won't start.
+
+- **HxD:** the status bar shows OVR or INS, and the Insert key switches between them.
+- **VS Code's Hex Editor extension:** inserts by default. Switch with the Insert key, the edit
+  mode in the status bar, or "Hex Editor: Switch Edit Mode" in the command palette. To make
+  replace the default, set `"hexeditor.defaultEditMode": "replace"` in your settings.
+
+After saving, the file must still be exactly 34,797,928 bytes. Keep a copy of the original first, so you can put it back if anything goes wrong.
 
 | | SHA-256 of `ClientG.exe` |
 |---|---|
@@ -86,8 +114,7 @@ while the bar is still filling.
 
 - This changes EA's program. No EA files are distributed here: the script edits your own copy.
   Use it at your own risk.
-- It's only been tested in single-player Tiberian Dawn. Red Alert's score screen seems to use
-  the same code, so it's probably fixed too, but that hasn't been checked.
+- It's been tested in single-player Tiberian Dawn and Red Alert.
 - Online multiplayer hasn't been tried with a patched exe. Stick to single-player, or undo the
   patch first.
 - A Steam update or "verify integrity of game files" puts the original exe back. Run the script
