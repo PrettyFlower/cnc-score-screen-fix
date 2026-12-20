@@ -6,28 +6,22 @@ never appear. Only the bars are drawn.
 
 This is a one-byte fix for that. It works for both Tiberian Dawn and Red Alert.
 
-### Tiberian Dawn
+<table>
+  <tr><th></th><th>Before</th><th>After</th></tr>
+  <tr>
+    <th>Tiberian Dawn</th>
+    <td><img src="cnc_borked_bars.png" alt="Tiberian Dawn before the fix: no numbers next to the bars"></td>
+    <td><img src="cnc_fixed_bars.png" alt="Tiberian Dawn after the fix: casualties 0 and 14, buildings lost 0 and 3"></td>
+  </tr>
+  <tr>
+    <th>Red Alert</th>
+    <td><img src="ra_borked_bars.png" alt="Red Alert before the fix: only the Soviet buildings-lost number shows"></td>
+    <td><img src="ra_fixed_bars.png" alt="Red Alert after the fix: casualties 1 and 13, buildings lost 0 and 5"></td>
+  </tr>
+</table>
 
-Before:
-
-![Tiberian Dawn score screen before the fix: no numbers next to the bars](cnc_borked.png)
-
-After:
-
-![Tiberian Dawn score screen after the fix: casualties 0 and 14, buildings lost 0 and 3](cnc_fixed.png)
-
-### Red Alert
-
-Before:
-
-![Red Alert score screen before the fix: only the Soviet buildings-lost number shows](ra_borked.png)
-
-After:
-
-![Red Alert score screen after the fix: casualties 1 and 13, buildings lost 0 and 5](ra_fixed.png)
-
-(In Red Alert, the last number on the screen, Soviet buildings lost, already showed before the
-fix. The rest stayed blank.)
+In Red Alert, the last number on the screen (Soviet buildings lost) already showed before the
+fix. The rest stayed blank. Full screenshots are [further down](#full-screenshots).
 
 ## What's wrong
 
@@ -119,3 +113,17 @@ while the bar is still filling.
   patch first.
 - A Steam update or "verify integrity of game files" puts the original exe back. Run the script
   again afterwards.
+
+## Full screenshots
+
+Tiberian Dawn, before and after:
+
+![Tiberian Dawn score screen before the fix](cnc_borked.png)
+
+![Tiberian Dawn score screen after the fix](cnc_fixed.png)
+
+Red Alert, before and after:
+
+![Red Alert score screen before the fix](ra_borked.png)
+
+![Red Alert score screen after the fix](ra_fixed.png)
