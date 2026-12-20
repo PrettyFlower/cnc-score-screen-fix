@@ -3,11 +3,11 @@
     Fixes the missing numbers on the C&C Remastered Collection single-player score screen.
 
 .DESCRIPTION
-    The score screen counts up each casualty and buildings-lost number while its bar fills,
-    but the number text is in "typewriter" mode, and resetting the text every frame restarts
-    the typewriter. When the bar stops, nothing advances the typewriter again, so the number
-    stays blank. This script changes one byte in ClientG.exe so the number text is shown
-    instantly instead.
+    Above 120 FPS, the score screen's casualty and buildings-lost numbers stay blank. They use
+    a "typewriter" text effect whose timing breaks down at high frame rates. Capping the game
+    below 120 FPS (Options > Video > Target FPS) avoids the bug without any patch. This script
+    is for keeping a higher frame rate: it changes one byte in ClientG.exe so the number text is
+    shown instantly instead.
 
     It only touches the exact ClientG.exe it was written for (checked by SHA-256), keeps a
     backup next to it (ClientG.exe.orig), and checks the result.

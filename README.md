@@ -2,46 +2,46 @@
 
 **TL;DR:** set your FPS below 120 in the game's graphics options.
 
-In the original Command & Conquer, the end-of-mission score screen shows a number next to each
-bar: how many units and buildings each side lost. In the Remastered Collection those numbers
-never appear. Only the bars are drawn.
+(Options → Video → Target FPS. "Automatic" follows VSync, which on a high-refresh monitor runs
+above 120, so pick a number instead.) The rest of this page is a one-byte patch for people who
+want to keep playing above 120 FPS.
 
-This is a one-byte fix for that. It works for both Tiberian Dawn and Red Alert.
+## The bug
+
+In the original Command & Conquer, the end-of-mission score screen shows a number next to each
+bar: how many units and buildings each side lost. In the Remastered Collection, at more than
+120 FPS, those numbers don't appear. Only the bars are drawn. Below 120 FPS they show normally,
+which is why many players have never seen the bug.
 
 <table>
-  <tr><th></th><th>Before</th><th>After</th></tr>
+  <tr><th></th><th>Before</th><th>After the patch</th></tr>
   <tr>
     <th>Tiberian Dawn</th>
-    <td><img src="cnc_borked_bars.png" alt="Tiberian Dawn before the fix: no numbers next to the bars"></td>
-    <td><img src="cnc_fixed_bars.png" alt="Tiberian Dawn after the fix: casualties 0 and 14, buildings lost 0 and 3"></td>
+    <td><img src="cnc_borked_bars.png" alt="Tiberian Dawn above 120 FPS without the patch: no numbers next to the bars"></td>
+    <td><img src="cnc_fixed_bars.png" alt="Tiberian Dawn with the patch: casualties 0 and 14, buildings lost 0 and 3"></td>
   </tr>
   <tr>
     <th>Red Alert</th>
-    <td><img src="ra_borked_bars.png" alt="Red Alert before the fix: only the Soviet buildings-lost number shows"></td>
-    <td><img src="ra_fixed_bars.png" alt="Red Alert after the fix: casualties 1 and 13, buildings lost 0 and 5"></td>
+    <td><img src="ra_borked_bars.png" alt="Red Alert above 120 FPS without the patch: only the Soviet buildings-lost number shows"></td>
+    <td><img src="ra_fixed_bars.png" alt="Red Alert with the patch: casualties 1 and 13, buildings lost 0 and 5"></td>
   </tr>
 </table>
 
-In Red Alert, the last number on the screen (Soviet buildings lost) already showed before the
-fix. The rest stayed blank.
+Both "before" shots are above 120 FPS. In Red Alert, the last number on the screen (Soviet
+buildings lost) showed anyway; the rest stayed blank.
 
 ## What's wrong
 
-The remaster's score screen does try to show the numbers. It counts each one up while its bar
-fills, just like the original. But the number text uses the same "typewriter" effect as the
-headings (letters appearing one at a time behind a green cursor), and:
+The score screen counts each number up while its bar fills, like the original. But the number
+text uses the same "typewriter" effect as the headings: letters appear one at a time behind a
+green cursor, timed by how long each frame takes. Above 120 FPS that timing breaks down. You can
+see it on the headings too, which type out badly. The numbers get it worst: their text is set
+again every frame while the bar fills, which restarts the typewriter each time, and they end up
+blank.
 
-1. every frame, the score screen sets the number to the current count, which restarts the
-   typewriter from zero letters;
-2. when the bar finishes, it sets the final count one last time (restarting the typewriter
-   again) and then stops updating that row.
-
-Nothing ever advances the typewriter after that, so the number stays at zero letters: blank.
-The headings and the Leadership, Efficiency and Total Score numbers work because their text is
-set once and the typewriter is left to run.
-
-The fix changes the number text from typewriter mode to "show instantly". The numbers then
-count up next to the bars and end on the real totals.
+The patch takes the numbers out of the typewriter effect, so they're shown instantly at any
+frame rate. They count up next to the bars and end on the real totals. The headings keep the
+typewriter effect, so above 120 FPS they still type out badly; the patch doesn't change that.
 
 ## Applying it
 
@@ -102,15 +102,16 @@ calling a set-mode function at `0xF1D100` with `2`. The patch changes the argume
 number text (`push 2` at `0x63FCF5`) to `0`, which is the mode that shows text instantly. The
 heading's call just above it is left alone, so headings still type out.
 
-The per-frame row update is at `0x644FB0`. The text setter (`0xF1D120`) resets the
-typewriter's progress, and the typewriter tick (`0xF1DE40`) is only called by that row update
-while the bar is still filling.
+The per-frame row update is at `0x644FB0`. While the bar fills, it sets the number text every
+frame through the text setter (`0xF1D120`), which resets the typewriter's progress, then redraws
+it (`0xF1DE40`). The typewriter advances in a general per-frame update (`0xF1A140`), by elapsed
+time at one character per 0.02 s. Exactly why that fails above 120 FPS hasn't been pinned down.
 
 ## Things to know
 
 - This changes EA's program. No EA files are distributed here: the script edits your own copy.
   Use it at your own risk.
-- It's been tested in single-player Tiberian Dawn and Red Alert.
+- It's been tested in single-player Tiberian Dawn and Red Alert, above 120 FPS.
 - Online multiplayer hasn't been tried with a patched exe. Stick to single-player, or undo the
   patch first.
 - A Steam update or "verify integrity of game files" puts the original exe back. Run the script
