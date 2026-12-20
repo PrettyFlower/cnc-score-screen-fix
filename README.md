@@ -1,5 +1,7 @@
 # C&C Remastered score screen fix
 
+**TL;DR:** set your FPS below 120 in the game's graphics options.
+
 In the original Command & Conquer, the end-of-mission score screen shows a number next to each
 bar: how many units and buildings each side lost. In the Remastered Collection those numbers
 never appear. Only the bars are drawn.
